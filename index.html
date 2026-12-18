@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Rights: Non-Consensual AI-Generated Images</title>
+    <meta name="description" content="Legal options in the US, Canada and the EU when AI tools generate images of you without consent, including non-nude images.">
+    <meta property="og:title" content="Your Rights: Non-Consensual AI-Generated Images">
+    <meta property="og:description" content="Legal options in the US, Canada and the EU when AI tools generate images of you without consent, including non-nude images.">
+    <meta property="og:type" content="article">
+    <!-- Visitors may be checking this page about something painful; don't tell other sites where they came from. -->
+    <meta name="referrer" content="no-referrer">
+    <!-- The script hash must match the quick-exit script below; run tools/check_page.py after editing it. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-Yjflom67xs+1uLNZIkxdhvTyKrnOAlCEunuNRvpJ4FI='; base-uri 'none'; form-action 'none'">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
     <style>
         * {
             box-sizing: border-box;
@@ -295,6 +304,108 @@
             margin-bottom: 8px;
         }
         
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 0 0 8px 0;
+            z-index: 1001;
+        }
+
+        .skip-link:focus {
+            left: 0;
+        }
+
+        .quick-exit {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 1000;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 10px 18px;
+            background: #c0392b;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+
+        .quick-exit:hover {
+            background: #a93226;
+        }
+
+        .quick-exit-note {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 12px;
+        }
+
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .section-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 8px 16px;
+            background: #fff;
+            color: #1a1a2e;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #0b5ed7;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .quick-exit, .skip-link, .section-nav, .quick-exit-note {
+                display: none !important;
+            }
+
+            header, .section, .alert-box, .commercial-chain {
+                box-shadow: none !important;
+                break-inside: avoid-page;
+            }
+
+            header {
+                background: #fff !important;
+                color: #000 !important;
+                border: 1px solid #999;
+            }
+
+            .source-links a::after {
+                content: " (" attr(href) ")";
+                font-size: 0.8em;
+                word-break: break-all;
+            }
+        }
+
         @media (max-width: 600px) {
             .container {
                 padding: 15px;
@@ -323,11 +434,23 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="quick-exit" id="quick-exit" href="https://weather.com/" rel="noopener noreferrer">Quick exit</a>
     <div class="container">
         <header>
             <h1>🛡️ Your Rights: Non-Consensual AI-Generated Images</h1>
             <p>Legal options when AI tools like Grok generate images of you without consent—even non-nude images like bikini photos</p>
+            <p class="quick-exit-note">Need to leave fast? Use Quick exit or press Esc twice. It replaces this page, but your browser history still lists it, so a private window is safer.</p>
         </header>
+
+        <nav class="section-nav" aria-label="Jump to a region">
+            <a href="#united-states">United States</a>
+            <a href="#canada">Canada</a>
+            <a href="#european-union">European Union</a>
+            <a href="#resources">Resources</a>
+        </nav>
+
+        <main id="main">
         
         <div class="alert-box">
             <h3>⚠️ Important Context</h3>
@@ -353,7 +476,7 @@
         </div>
 
         <!-- UNITED STATES -->
-        <div class="section">
+        <section class="section" id="united-states">
             <h2><span class="flag">🇺🇸</span> United States</h2>
             
             <div class="legal-theory">
@@ -361,9 +484,9 @@
                 <p>Protects your right to control commercial use of your likeness. ~35 states recognize this right. <strong>You don't need to be a celebrity</strong>—courts have ruled ordinary people have commercial value in their likeness when platforms profit from it.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://www.law.cornell.edu/wex/publicity" target="_blank">Cornell LII: Right of Publicity</a>
-                    <a href="https://epic.org/documents/fraley-v-facebook/" target="_blank">Fraley v. Facebook (Key Precedent)</a>
-                    <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=3344.&lawCode=CIV" target="_blank">California Civil Code § 3344</a>
+                    <a href="https://www.law.cornell.edu/wex/publicity" target="_blank" rel="noopener noreferrer">Cornell LII: Right of Publicity</a>
+                    <a href="https://epic.org/documents/fraley-v-facebook/" target="_blank" rel="noopener noreferrer">Fraley v. Facebook (Key Precedent)</a>
+                    <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=3344.&lawCode=CIV" target="_blank" rel="noopener noreferrer">California Civil Code § 3344</a>
                 </div>
             </div>
             
@@ -377,8 +500,8 @@
                 <p>Section 230 protects platforms from liability for <em>user-generated</em> content. But AI tools that <em>create</em> content are "information content providers"—they don't get immunity. Legal consensus: AI generators like Grok are creators, not hosts.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://cdt.org/insights/section-230-and-its-applicability-to-generative-ai-a-legal-analysis/" target="_blank">CDT: Section 230 & Generative AI</a>
-                    <a href="https://www.congress.gov/crs-product/LSB11097" target="_blank">Congressional Research Service Analysis</a>
+                    <a href="https://cdt.org/insights/section-230-and-its-applicability-to-generative-ai-a-legal-analysis/" target="_blank" rel="noopener noreferrer">CDT: Section 230 & Generative AI</a>
+                    <a href="https://www.congress.gov/crs-product/LSB11097" target="_blank" rel="noopener noreferrer">Congressional Research Service Analysis</a>
                 </div>
             </div>
             
@@ -387,8 +510,8 @@
                 <p>If the AI-generated image places you in a misleading, offensive context (implying you posed for or consented to such an image), you may have a false light privacy claim. Requires wide publication and content a reasonable person would find highly offensive.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://www.dmlp.org/legal-guide/false-light" target="_blank">Digital Media Law Project: False Light</a>
-                    <a href="https://www.findlaw.com/injury/torts-and-personal-injuries/invasion-of-privacy-false-light.html" target="_blank">FindLaw: False Light Invasion of Privacy</a>
+                    <a href="https://www.dmlp.org/legal-guide/false-light" target="_blank" rel="noopener noreferrer">Digital Media Law Project: False Light</a>
+                    <a href="https://www.findlaw.com/injury/torts-and-personal-injuries/invasion-of-privacy-false-light.html" target="_blank" rel="noopener noreferrer">FindLaw: False Light Invasion of Privacy</a>
                 </div>
             </div>
             
@@ -430,14 +553,14 @@
             
             <div class="source-links">
                 <h5>📎 Federal Laws & Resources:</h5>
-                <a href="https://www.congress.gov/bill/119th-congress/senate-bill/146" target="_blank">TAKE IT DOWN Act (S.146)</a>
-                <a href="https://www.congress.gov/bill/119th-congress/house-bill/3562" target="_blank">DEFIANCE Act (Pending)</a>
-                <a href="https://www.citizen.org/article/tracker-intimate-deepfakes-state-legislation/" target="_blank">State Deepfake Law Tracker</a>
+                <a href="https://www.congress.gov/bill/119th-congress/senate-bill/146" target="_blank" rel="noopener noreferrer">TAKE IT DOWN Act (S.146)</a>
+                <a href="https://www.congress.gov/bill/119th-congress/house-bill/3562" target="_blank" rel="noopener noreferrer">DEFIANCE Act (Pending)</a>
+                <a href="https://www.citizen.org/article/tracker-intimate-deepfakes-state-legislation/" target="_blank" rel="noopener noreferrer">State Deepfake Law Tracker</a>
             </div>
-        </div>
+        </section>
 
         <!-- CANADA -->
-        <div class="section">
+        <section class="section" id="canada">
             <h2><span class="flag">🇨🇦</span> Canada</h2>
             
             <div class="legal-theory">
@@ -445,9 +568,9 @@
                 <p>BC and Manitoba have the strongest protections. Their Privacy Acts prohibit unauthorized use of your likeness for commercial purposes or "any purposes of gain"—which includes platforms profiting from ad revenue.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_96373_01" target="_blank">BC Privacy Act</a>
-                    <a href="https://web2.gov.mb.ca/laws/statutes/ccsm/p125e.php" target="_blank">Manitoba Privacy Act</a>
-                    <a href="https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/23011" target="_blank">BC Intimate Images Protection Act (2024)</a>
+                    <a href="https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_96373_01" target="_blank" rel="noopener noreferrer">BC Privacy Act</a>
+                    <a href="https://web2.gov.mb.ca/laws/statutes/ccsm/p125e.php" target="_blank" rel="noopener noreferrer">Manitoba Privacy Act</a>
+                    <a href="https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/23011" target="_blank" rel="noopener noreferrer">BC Intimate Images Protection Act (2024)</a>
                 </div>
             </div>
             
@@ -456,7 +579,7 @@
                 <p>Common law tort recognized in several provinces. Requires showing your persona was appropriated for economic gain. The commercial chain (platform profits from ads) satisfies this element.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://mcmillan.ca/insights/what-can-the-law-do-about-deepfake/" target="_blank">McMillan LLP: Deepfake Legal Analysis</a>
+                    <a href="https://mcmillan.ca/insights/what-can-the-law-do-about-deepfake/" target="_blank" rel="noopener noreferrer">McMillan LLP: Deepfake Legal Analysis</a>
                 </div>
             </div>
             
@@ -465,8 +588,8 @@
                 <p>Section 162.1 (intimate images) has been interpreted by courts as NOT covering AI-generated images of adults. Section 163.1 (child pornography) DOES cover AI-generated images of minors. Federal law reform is expected but not yet enacted.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://laws-lois.justice.gc.ca/eng/acts/c-46/section-162.1.html" target="_blank">Criminal Code § 162.1</a>
-                    <a href="https://laws-lois.justice.gc.ca/eng/acts/c-46/section-163.1.html" target="_blank">Criminal Code § 163.1</a>
+                    <a href="https://laws-lois.justice.gc.ca/eng/acts/c-46/section-162.1.html" target="_blank" rel="noopener noreferrer">Criminal Code § 162.1</a>
+                    <a href="https://laws-lois.justice.gc.ca/eng/acts/c-46/section-163.1.html" target="_blank" rel="noopener noreferrer">Criminal Code § 163.1</a>
                 </div>
             </div>
             
@@ -481,10 +604,10 @@
                     <li><strong>Consider filing in BC</strong> if you have any connection (broadest protections)</li>
                 </ol>
             </div>
-        </div>
+        </section>
 
         <!-- EUROPEAN UNION -->
-        <div class="section">
+        <section class="section" id="european-union">
             <h2><span class="flag">🇪🇺</span> European Union</h2>
             
             <div class="legal-theory">
@@ -492,9 +615,9 @@
                 <p>Your face is personal data. AI processing your likeness without consent violates GDPR. You have rights to erasure (Article 17), objection (Article 21), and compensation for damages (Article 82). The "household exemption" does NOT apply to commercial AI services or platforms.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://gdpr-info.eu/art-17-gdpr/" target="_blank">GDPR Article 17: Right to Erasure</a>
-                    <a href="https://gdpr-info.eu/art-82-gdpr/" target="_blank">GDPR Article 82: Right to Compensation</a>
-                    <a href="https://www.privacycompany.eu/blog/deepfakes-and-the-gdpr" target="_blank">Deepfakes and the GDPR</a>
+                    <a href="https://gdpr-info.eu/art-17-gdpr/" target="_blank" rel="noopener noreferrer">GDPR Article 17: Right to Erasure</a>
+                    <a href="https://gdpr-info.eu/art-82-gdpr/" target="_blank" rel="noopener noreferrer">GDPR Article 82: Right to Compensation</a>
+                    <a href="https://www.privacycompany.eu/blog/deepfakes-and-the-gdpr" target="_blank" rel="noopener noreferrer">Deepfakes and the GDPR</a>
                 </div>
             </div>
             
@@ -503,8 +626,8 @@
                 <p>Requires disclosure that content is AI-generated. Deepfakes must be labeled. Penalties up to €35 million or 7% of global turnover. Full enforcement from August 2026, but transparency provisions already apply.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://artificialintelligenceact.eu/article/50/" target="_blank">EU AI Act Article 50: Transparency</a>
-                    <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank">EU AI Act Overview</a>
+                    <a href="https://artificialintelligenceact.eu/article/50/" target="_blank" rel="noopener noreferrer">EU AI Act Article 50: Transparency</a>
+                    <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">EU AI Act Overview</a>
                 </div>
             </div>
             
@@ -513,8 +636,8 @@
                 <p>Most EU countries recognize a fundamental right to control use of your image. This applies to ANY image, not just intimate ones. Germany (KUG), France (Civil Code Art. 9), and Italy have particularly strong protections.</p>
                 <div class="source-links">
                     <h5>📎 Key Sources:</h5>
-                    <a href="https://www.jacobacci-law.com/news-and-publications/ai-and-deepfakes-eu-and-italian-regulations" target="_blank">Italian Regulations on Deepfakes</a>
-                    <a href="https://www.gesetze-im-internet.de/kunsturhg/" target="_blank">German KUG (Art Copyright Act)</a>
+                    <a href="https://www.jacobacci-law.com/news-and-publications/ai-and-deepfakes-eu-and-italian-regulations" target="_blank" rel="noopener noreferrer">Italian Regulations on Deepfakes</a>
+                    <a href="https://www.gesetze-im-internet.de/kunsturhg/" target="_blank" rel="noopener noreferrer">German KUG (Art Copyright Act)</a>
                 </div>
             </div>
             
@@ -531,52 +654,75 @@
             
             <div class="source-links">
                 <h5>📎 Find Your Data Protection Authority:</h5>
-                <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank">List of EU Data Protection Authorities</a>
+                <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener noreferrer">List of EU Data Protection Authorities</a>
             </div>
-        </div>
+        </section>
 
         <!-- RESOURCES -->
-        <div class="section">
+        <section class="section" id="resources">
             <h2>📚 Additional Resources</h2>
             
             <div class="legal-theory">
                 <h4>🔍 Research & Trackers</h4>
                 <div class="source-links" style="border: none; padding: 0; margin: 0;">
-                    <a href="https://www.citizen.org/article/tracker-intimate-deepfakes-state-legislation/" target="_blank">Public Citizen: State Deepfake Law Tracker</a>
-                    <a href="https://www.ncsl.org/technology-and-communication/deceptive-audio-or-visual-media-deepfakes-2024-legislation" target="_blank">NCSL: Deepfake Legislation Overview</a>
-                    <a href="https://www.compliancehub.wiki/complete-guide-to-u-s-deepfake-laws-2025-state-and-federal-compliance-landscape/" target="_blank">ComplianceHub: Complete US Deepfake Laws Guide</a>
-                    <a href="https://rainn.org/rainns-recommendations-for-legislators/image-based-sexual-abuse-laws-combat-nonconsensual-ai-deepfakes/" target="_blank">RAINN: Image-Based Sexual Abuse Laws</a>
+                    <a href="https://www.citizen.org/article/tracker-intimate-deepfakes-state-legislation/" target="_blank" rel="noopener noreferrer">Public Citizen: State Deepfake Law Tracker</a>
+                    <a href="https://www.ncsl.org/technology-and-communication/deceptive-audio-or-visual-media-deepfakes-2024-legislation" target="_blank" rel="noopener noreferrer">NCSL: Deepfake Legislation Overview</a>
+                    <a href="https://www.compliancehub.wiki/complete-guide-to-u-s-deepfake-laws-2025-state-and-federal-compliance-landscape/" target="_blank" rel="noopener noreferrer">ComplianceHub: Complete US Deepfake Laws Guide</a>
+                    <a href="https://rainn.org/rainns-recommendations-for-legislators/image-based-sexual-abuse-laws-combat-nonconsensual-ai-deepfakes/" target="_blank" rel="noopener noreferrer">RAINN: Image-Based Sexual Abuse Laws</a>
                 </div>
             </div>
             
             <div class="legal-theory">
                 <h4>⚖️ Key Legal Analysis</h4>
                 <div class="source-links" style="border: none; padding: 0; margin: 0;">
-                    <a href="https://legal-forum.uchicago.edu/print-archive/dont-believe-your-eyes-fighting-deepfaked-nonconsensual-pornography-tort-law" target="_blank">U Chicago: Fighting Deepfakes with Tort Law</a>
-                    <a href="https://harvardlawreview.org/print/vol-138/beyond-section-230-principles-for-ai-governance/" target="_blank">Harvard Law Review: Beyond Section 230</a>
-                    <a href="https://businesslawreview.uchicago.edu/print-archive/generative-ai-meets-section-230-future-liability-and-its-implications-startup" target="_blank">U Chicago: Generative AI & Section 230</a>
+                    <a href="https://legal-forum.uchicago.edu/print-archive/dont-believe-your-eyes-fighting-deepfaked-nonconsensual-pornography-tort-law" target="_blank" rel="noopener noreferrer">U Chicago: Fighting Deepfakes with Tort Law</a>
+                    <a href="https://harvardlawreview.org/print/vol-138/beyond-section-230-principles-for-ai-governance/" target="_blank" rel="noopener noreferrer">Harvard Law Review: Beyond Section 230</a>
+                    <a href="https://businesslawreview.uchicago.edu/print-archive/generative-ai-meets-section-230-future-liability-and-its-implications-startup" target="_blank" rel="noopener noreferrer">U Chicago: Generative AI & Section 230</a>
                 </div>
             </div>
             
             <div class="legal-theory">
                 <h4>📞 Support Organizations</h4>
                 <div class="source-links" style="border: none; padding: 0; margin: 0;">
-                    <a href="https://www.cybercivilrights.org/" target="_blank">Cyber Civil Rights Initiative</a>
-                    <a href="https://www.stopncii.org/" target="_blank">StopNCII (Image Removal Tool)</a>
-                    <a href="https://withoutmyconsent.org/" target="_blank">Without My Consent</a>
+                    <a href="https://www.cybercivilrights.org/" target="_blank" rel="noopener noreferrer">Cyber Civil Rights Initiative</a>
+                    <a href="https://www.stopncii.org/" target="_blank" rel="noopener noreferrer">StopNCII (Image Removal Tool)</a>
+                    <a href="https://withoutmyconsent.org/" target="_blank" rel="noopener noreferrer">Without My Consent</a>
                 </div>
             </div>
-        </div>
+        </section>
         
         <div class="disclaimer">
             <h4>⚠️ Disclaimer</h4>
             <p>This guide provides general legal information, not legal advice. Laws vary by jurisdiction and change frequently. The legal landscape for AI-generated content is evolving rapidly. Always consult with a qualified attorney in your jurisdiction for advice specific to your situation. Information current as of January 2026.</p>
         </div>
         
+        </main>
+
         <footer>
             <p>Last updated: January 2026</p>
             <p>This resource is provided for educational purposes. Share freely.</p>
         </footer>
     </div>
+    <script>
+(function () {
+    var SAFE_URL = 'https://weather.com/';
+    function leave() {
+        document.title = 'Weather';
+        document.body.innerHTML = '';
+        window.location.replace(SAFE_URL);
+    }
+    document.getElementById('quick-exit').addEventListener('click', function (event) {
+        event.preventDefault();
+        leave();
+    });
+    var lastEscape = 0;
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') { return; }
+        var now = Date.now();
+        if (now - lastEscape < 1000) { leave(); }
+        lastEscape = now;
+    });
+})();
+    </script>
 </body>
 </html>
