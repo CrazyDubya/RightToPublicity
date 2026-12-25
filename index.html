@@ -56,7 +56,7 @@
         
         .alert-box {
             background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
-            border-left: 4px solid #f0ad4e;
+            border-inline-start: 4px solid #f0ad4e;
             padding: 20px;
             border-radius: 8px;
             margin-bottom: 30px;
@@ -155,7 +155,7 @@
         }
         
         .action-steps ol {
-            margin-left: 20px;
+            margin-inline-start: 20px;
         }
         
         .action-steps li {
@@ -322,7 +322,7 @@
         .quick-exit {
             position: fixed;
             top: 12px;
-            right: 12px;
+            inset-inline-end: 12px;
             z-index: 1000;
             display: inline-flex;
             align-items: center;
@@ -369,6 +369,21 @@
         a:focus-visible {
             outline: 3px solid #0b5ed7;
             outline-offset: 2px;
+        }
+
+        /* Windows High Contrast / forced colors drop backgrounds and shadows,
+           so give buttons, pills and boxes real borders there. */
+        @media (forced-colors: active) {
+            .quick-exit, .section-nav a, .alert-box, .section, .legal-theory,
+            .status-badge, .disclaimer, .defendants-box, .key-case {
+                border: 1px solid CanvasText;
+            }
+            .quick-exit, .section-nav a {
+                border-color: ButtonText;
+            }
+            a:focus-visible {
+                outline-color: Highlight;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {

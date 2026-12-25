@@ -6,6 +6,9 @@
   * every target="_blank" link carries rel="noopener noreferrer"
   * every in-page link (href="#...") points at an id that exists
   * block tags (div, section, main, nav, header, footer) are balanced
+  * nothing loads from another site (no external script, stylesheet, image,
+    frame or media), and the page never touches document.cookie
+  * every outside link uses https://
 
 Usage: python3 tools/check_page.py [path]   (exit 1 on any problem)
 Prints the hash to paste into the CSP when the script changed.
@@ -18,6 +21,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 BLOCKS = {"div", "section", "main", "nav", "header", "footer"}
+# Tags and attributes that make the browser fetch something when the page loads.
+LOADERS = {
+    "script": ("src",), "link": ("href",), "img": ("src", "srcset"),
+    "iframe": ("src",), "embed": ("src",), "object": ("data",),
+    "audio": ("src",), "video": ("src", "poster"), "source": ("src", "srcset"),
+}
 
 
 class PageParser(HTMLParser):
@@ -28,6 +37,8 @@ class PageParser(HTMLParser):
         self.ids = set()
         self.anchors = []
         self.blank_links = []
+        self.external_loads = []
+        self.plain_http = []
         self.stack = []
         self.problems = []
         self._in_script = False
@@ -45,6 +56,16 @@ class PageParser(HTMLParser):
                 self.anchors.append(href[1:])
             if a.get("target") == "_blank":
                 self.blank_links.append((href, set((a.get("rel") or "").split())))
+        if tag in LOADERS:
+            for attr in LOADERS[tag]:
+                url = (a.get(attr) or "").strip()
+                if tag == "link" and (a.get("rel") or "").lower() in {"canonical", "alternate"}:
+                    continue
+                if re.match(r"(https?:)?//", url, re.I):
+                    self.external_loads.append(f"<{tag} {attr}={url}>")
+        for attr in ("href", "src", "action"):
+            if (a.get(attr) or "").lower().startswith("http://"):
+                self.plain_http.append(a[attr])
         if tag == "script" and "src" not in a:
             self._in_script, self._script = True, []
         if tag in BLOCKS:
@@ -81,6 +102,12 @@ def check(path: Path) -> list:
     for href, rel in parser.blank_links:
         if not {"noopener", "noreferrer"} <= rel:
             problems.append(f'target="_blank" link without rel="noopener noreferrer": {href}')
+    for load in parser.external_loads:
+        problems.append(f"loads something from another site: {load}")
+    for url in parser.plain_http:
+        problems.append(f"plain http:// link (use https://): {url}")
+    if any("document.cookie" in body for body in parser.scripts):
+        problems.append("an inline script touches document.cookie")
     for anchor in parser.anchors:
         if anchor not in parser.ids:
             problems.append(f"link to #{anchor} but no element has that id")
